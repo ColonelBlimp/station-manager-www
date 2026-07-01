@@ -47,11 +47,6 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          # Enable Pages (as the GitHub Actions source) via the API on first run,
-          # so no manual Settings → Pages toggle is needed. Uses the workflow's
-          # pages: write permission.
-          enablement: true
       - name: Build
         # base_url reflects the configured Pages URL (the custom domain once set),
         # and Hugo's RelPermalink keys off it — so asset paths are correct whether
