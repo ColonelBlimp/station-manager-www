@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Hugo writes the classes/ids/tags used in templates to hugo_stats.json (project
+   root) via [build.buildStats]; Tailwind scans that instead of the whole tree, so
+   only classes actually used are generated. */
+@source "hugo_stats.json";

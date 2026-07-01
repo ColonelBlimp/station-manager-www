@@ -1,0 +1,60 @@
+# Station Manager marketing site — station-manager.org.
+#
+# A single landing PAGE, not a docs site (the operator manual is separate and
+# ships with the app). Static Hugo build deployed to Pages. Styled with Tailwind
+# CSS v4 via Hugo's built-in css.TailwindCSS pipe (see layouts/index.html), so a
+# plain `hugo` build produces the finished CSS — no separate build step.
+baseURL = 'https://station-manager.org/'
+locale = 'en-us'
+title = 'Station Manager'
+
+# Landing page only: no taxonomies or feeds. Sitemap is kept (SEO).
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[markup.goldmark.renderer]
+  # Our own trusted content.
+  unsafe = true
+
+# ── Tailwind CSS v4 integration ──────────────────────────────────────────────
+# buildStats writes hugo_stats.json (the classes/ids/tags used in templates);
+# Tailwind scans it (@source in assets/css/main.css) so only used classes ship.
+# The cachebusters re-run the CSS build when that file (or a tailwind config)
+# changes during `hugo server`.
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+  [[build.cachebusters]]
+    source = '(postcss|tailwind)\.config\.js'
+    target = 'css'
+
+# Declaring any module mount replaces the defaults, so the standard source dirs
+# are listed explicitly alongside the hugo_stats.json mount that feeds Tailwind.
+[module]
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = 'layouts'
+    target = 'layouts'
+  [[module.mounts]]
+    source = 'data'
+    target = 'data'
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'i18n'
+    target = 'i18n'
+  [[module.mounts]]
+    source = 'archetypes'
+    target = 'archetypes'
+  [[module.mounts]]
+    disableWatch = true
+    source = 'hugo_stats.json'
+    target = 'assets/notwatching/hugo_stats.json'

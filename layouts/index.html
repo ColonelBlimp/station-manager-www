@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{{ .Site.Title }} — free, open-source ham radio station management</title>
+        <meta name="description" content="{{ .Description }}" />
+
+        {{/* Tailwind CSS v4 via Hugo's pipe. templates.Defer runs this AFTER
+        hugo_stats.json is written, so Tailwind sees every class used below. */}}
+        {{ with (templates.Defer (dict "key" "global")) }}
+            {{ with resources.Get "css/main.css" }}
+                {{ $opts := dict "minify" hugo.IsProduction }}
+                {{ with . | css.TailwindCSS $opts }}
+                    <link rel="stylesheet" href="{{ .RelPermalink }}" />
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    </head>
+    <body class="bg-white font-sans text-gray-800 antialiased">
+        <header class="border-b border-gray-200">
+            <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
+                <div class="text-lg font-bold tracking-tight">
+                    Station <span class="text-indigo-600">Manager</span>
+                </div>
+                <nav class="flex items-center gap-5 text-sm text-gray-500">
+                    <a class="hover:text-gray-900" href="https://github.com/ColonelBlimp/station-manager">GitHub</a>
+                    <a class="hover:text-gray-900" href="#get">Get it</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="mx-auto max-w-5xl px-5 pt-18 pb-14 text-center">
+                <span
+                    class="mb-5 inline-block rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600"
+                >
+                    Alpha — under active development
+                </span>
+                <h1 class="mx-auto max-w-3xl text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+                    Run your ham station from your browser — free and open.
+                </h1>
+                <p class="mx-auto mt-5 max-w-2xl text-lg text-gray-500">
+                    Station Manager is free, open-source software for amateur radio station
+                    management on Linux. A local daemon serves a fast browser app for QSO logging,
+                    station configuration, rig control, and FT8 — all from a single binary.
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <a
+                        class="rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-700"
+                        href="#get"
+                    >
+                        Get Station Manager
+                    </a>
+                    <a
+                        class="rounded-lg border border-gray-200 px-5 py-2.5 font-semibold text-gray-800 hover:bg-gray-50"
+                        href="https://github.com/ColonelBlimp/station-manager"
+                    >
+                        View on GitHub
+                    </a>
+                </div>
+            </section>
+
+            <section class="border-y border-gray-200 bg-gray-50 py-12">
+                <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 px-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div>
+                        <h3 class="mb-1.5 font-semibold">Log your contacts</h3>
+                        <p class="text-sm text-gray-500">
+                            Fast, keyboard-first QSO logging with live enrichment — and it never
+                            blocks on the network.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="mb-1.5 font-semibold">Control your rig</h3>
+                        <p class="text-sm text-gray-500">
+                            Read frequency, mode, and band over CAT, and tune your rig straight from
+                            the browser.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="mb-1.5 font-semibold">Work FT8</h3>
+                        <p class="text-sm text-gray-500">
+                            Decode and operate FT8 — answer a CQ or work a pile-up — attended, the
+                            way the mode is meant to run.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="mb-1.5 font-semibold">Forward everywhere</h3>
+                        <p class="text-sm text-gray-500">
+                            Upload each QSO to QRZ, Club Log, and more — offline-first, so nothing is
+                            lost when the link drops.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="get" class="mx-auto max-w-5xl px-5 py-14">
+                <div
+                    class="rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-16 text-center text-sm text-gray-400"
+                >
+                    Screenshots &amp; install instructions coming soon.
+                </div>
+            </section>
+        </main>
+
+        <footer class="border-t border-gray-200 py-8 text-center text-sm text-gray-500">
+            Station Manager · Free &amp; open source ·
+            <a class="hover:text-gray-900" href="https://github.com/ColonelBlimp/station-manager">GPL-3.0-only</a>
+        </footer>
+    </body>
+</html>

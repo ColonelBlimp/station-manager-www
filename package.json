@@ -1,0 +1,15 @@
+{
+    "name": "station-manager-www",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Marketing site for Station Manager (station-manager.org)",
+    "license": "GPL-3.0-only",
+    "scripts": {
+        "dev": "hugo server",
+        "build": "hugo --gc --minify"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.1.0",
+        "tailwindcss": "^4.1.0"
+    }
+}
