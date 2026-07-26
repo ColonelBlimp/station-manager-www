@@ -1,0 +1,41 @@
+{{/* App screenshot in a dark bezel, with a 1x/2x WebP srcset built by Hugo.
+
+     The app UI is dark-only for these views, so the bezel is dark too — it reads
+     as a deliberate frame on the white page rather than a pasted-in rectangle.
+
+     Renders NOTHING if the source image is absent, so a figure can be wired up
+     before its screenshot exists: drop the PNG into assets/screenshots/ and it
+     appears on the next build.
+
+     ctx:
+       src     — path under assets/ (required)
+       alt     — alt text (required; describe what the screen shows)
+       caption — figcaption text (optional)
+       width   — CSS display width in px, used as the 1x size (default 1152)
+       eager   — true to skip lazy-loading, for above-the-fold images
+*/}}
+{{ $src := .src }}
+{{ with resources.Get $src }}
+    {{ $w := default 1152 $.width }}
+    {{ $1x := .Resize (printf "%dx webp q82 lanczos" $w) }}
+    {{ $2x := .Resize (printf "%dx webp q78 lanczos" (mul $w 2)) }}
+    <figure>
+        <div class="rounded-xl bg-gray-900 p-1.5 shadow-2xl shadow-gray-900/25 ring-1 ring-gray-900/10">
+            <img
+                class="w-full rounded-lg"
+                src="{{ $1x.RelPermalink }}"
+                srcset="{{ $1x.RelPermalink }} 1x, {{ $2x.RelPermalink }} 2x"
+                width="{{ $1x.Width }}"
+                height="{{ $1x.Height }}"
+                alt="{{ $.alt }}"
+                {{ if $.eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+                decoding="async"
+            />
+        </div>
+        {{ with $.caption }}
+            <figcaption class="mt-3 text-center text-sm text-gray-500">{{ . }}</figcaption>
+        {{ end }}
+    </figure>
+{{ else }}
+    {{ warnf "screenshot partial: %q not found under assets/ — figure skipped" $src }}
+{{ end }}

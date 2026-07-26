@@ -1,4 +1,4 @@
 ---
 title: 'Station Manager — free, open-source ham radio station management'
-description: 'A free, open-source local daemon for amateur radio station management on Linux — QSO logging, station configuration, rig control, and FT8, served to your browser from a single binary.'
+description: 'Free, open-source software for running an amateur radio station on Linux — contact logging, station setup, rig control and FT8, all from your browser and all on your own computer.'
 ---
