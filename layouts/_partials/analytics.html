@@ -1,0 +1,41 @@
+{{/* GoatCounter — the site's only third-party script.
+
+     No cookies, no persistent identifier and no cross-site tracking: uniques are
+     counted by a daily hash, so there is nothing to put in a consent banner.
+     What leaves the browser is the path, title, referrer, screen size and query
+     string — see get_data() in count.v5.js.
+
+     PRODUCTION ONLY. `hugo server` runs in the development environment, so local
+     previews are never counted; the deploy workflow runs plain `hugo`, which is
+     production. count.js independently refuses to count localhost, private
+     ranges and file:// URLs, so this guard is the second of two.
+
+     The script is version-pinned with an integrity hash rather than using the
+     mutable count.js the docs suggest: gc.zgo.at is a third party we would
+     otherwise be trusting on every page load, forever. Bumping the version means
+     replacing BOTH the filename and the hash — take the pair from
+     https://www.goatcounter.com/help/countjs-versions and verify it:
+
+         curl -sS https://gc.zgo.at/count.vN.js |
+             openssl dgst -sha384 -binary | openssl base64 -A
+*/}}
+{{ if and hugo.IsProduction site.Params.goatcounter }}
+    {{ $endpoint := printf "https://%s.goatcounter.com/count" site.Params.goatcounter }}
+    <script
+        data-goatcounter="{{ $endpoint }}"
+        async
+        src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+    ></script>
+    {{/* Readers who block JS are a real slice of this audience, and the pixel
+    still reaches them. Only fires when the script above did not.
+
+    safeURL is required, not decoration: querify already percent-encodes the
+    query, and without it Go's contextual autoescaper encodes the result a
+    second time, so the counter records a path of "%2F" rather than "/". */}}
+    {{ $pixel := printf "%s?%s" $endpoint (querify "p" .RelPermalink "t" .Title) }}
+    <noscript>
+        <img src="{{ $pixel | safeURL }}" alt="" width="1" height="1" />
+    </noscript>
+{{ end }}

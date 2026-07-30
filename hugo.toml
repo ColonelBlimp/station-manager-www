@@ -11,6 +11,12 @@ title = 'Station Manager'
 # Landing page only: no taxonomies or feeds. Sitemap is kept (SEO).
 disableKinds = ['taxonomy', 'term', 'RSS']
 
+[params]
+  # GoatCounter site code — dashboard at https://<code>.goatcounter.com.
+  # Set to '' to drop analytics from the build entirely (see
+  # layouts/_partials/analytics.html).
+  goatcounter = 'station-manager'
+
 [markup.goldmark.renderer]
   # Our own trusted content.
   unsafe = true
